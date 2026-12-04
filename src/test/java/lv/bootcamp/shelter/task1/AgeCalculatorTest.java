@@ -29,8 +29,6 @@ class AgeCalculatorTest {
         calculator = new AgeCalculator();
     }
 
-    // --- toMonths() ---
-
     @Test
     @DisplayName("toMonths: 0 years returns 0 months")
     void shouldReturnZeroMonthsForZeroYears() {
@@ -57,8 +55,6 @@ class AgeCalculatorTest {
 
         assertTrue(ex.getMessage().contains("negative"));
     }
-
-    // --- dogToHumanYears() ---
 
     @Test
     @DisplayName("dogToHumanYears: age 0 returns 0")
@@ -102,8 +98,6 @@ class AgeCalculatorTest {
 
         assertTrue(ex.getMessage().contains("negative"));
     }
-
-    // --- isBaby() ---
 
     @Test
     @DisplayName("isBaby: age 0 returns true")
