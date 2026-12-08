@@ -1,0 +1,26 @@
+I ran all tests with coverage. All 70 tests pass.
+
+Untested branches I found:
+
+1. AnimalCsvParser.parseFile - if (header == null)
+   This runs only when the file is empty.
+   It whould catch a bug. Empty files can happen,
+   and the method should not crash.
+
+2. AnimalSorter - if (animals == null)
+   I tested null only for sortByAge.
+   sortByName, sortByIntakeDate and sortBySpeciesThenAgeDescending are not tested with null.
+   It whould catch small bug. Without the check
+   the method would crash instead of returning an empty list.
+
+3. AnimalValidator.validateSpecies - species == null
+   I tested blank species, but not null.
+   It could possibly catch a bug. Now it works,
+   but if someone changes the if, null could crash.
+
+Not worth testing:
+  equals, hashCode, toString and the AnimalType enum.
+  There is no logic there, tests would only raise the coverage number.
+My decision:
+  I would add tests for 1 and 2, because they are real cases and easy to write.
+
